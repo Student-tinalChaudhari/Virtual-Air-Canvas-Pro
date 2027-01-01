@@ -1,0 +1,15 @@
+
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+.idea/
+.vscode/
+output/
+*.mp4
+*.avi
+*.mov
+*.zip
