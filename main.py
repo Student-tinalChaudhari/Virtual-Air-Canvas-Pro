@@ -1,22 +1,34 @@
 
-import cv2
+from flask import Flask, jsonify
 
-# Start webcam
-cap = cv2.VideoCapture(0)
+app = Flask(__name__)
 
-while True:
-    success, frame = cap.read()
+@app.route("/")
+def home():
+    return """
+    <html>
+    <head>
+        <title>Virtual Air Canvas</title>
+        <style>
+            body {
+                background: linear-gradient(135deg, #17133d, #30246b);
+                color: white;
+                font-family: Arial;
+                text-align: center;
+                padding: 100px 20px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Virtual Air Canvas</h1>
+        <h2>AI-Based Hand Gesture Drawing Application</h2>
+        <p>Welcome to Virtual Air Canvas!</p>
+        <p>Application is running successfully.</p>
+    </body>
+    </html>
+    """
 
-    if not success:
-        print("Camera not detected!")
-        break
+@app.route("/health")
+def health():
+    return jsonify({"status": "success"})
 
-    frame = cv2.flip(frame, 1)
-
-    cv2.imshow("Virtual Air Canvas - Camera Test", frame)
-
-    if cv2.waitKey(1) & 0xFF == ord('q'):
-        break
-
-cap.release()
-cv2.destroyAllWindows()
